@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CryptoNav Hub | BIS 23 Portfolio</title>
+    <style>
+        /* --- Core Reset & Theme variables --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+        }
+        body {
+            background-color: #0b0f19;
+            color: #f1f5f9;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        .container {
+            width: 92%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* --- CSS Header & Dropdown Navigation Menu --- */
+        header {
+            background-color: #111827;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid #00ffcc;
+            box-shadow: 0 4px 12px rgba(0, 255, 204, 0.15);
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+        .logo {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #00ffcc;
+            text-decoration: none;
+            letter-spacing: 0.5px;
+            text-shadow: 0 0 10px rgba(0, 255, 204, 0.3);
+        }
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            height: 100%;
+        }
+        .nav-item {
+            position: relative;
+            height: 100%;
+        }
+        .nav-link {
+            display: flex;
+            align-items: center;
+            height: 100%;
+            padding: 0 20px;
+            color: #cbd5e1;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+        .nav-link:hover {
+            color: #00ffcc;
+            background-color: #1f2937;
+        }
+        
+        
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: #111827;
+            min-width: 240px;
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.5);
+            border-radius: 0 0 6px 6px;
+            border: 1px solid #1f2937;
+            border-top: none;
+            list-style: none;
+            display: none;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+        .dropdown-menu li a {
+            display: block;
+            padding: 12px 20px;
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 0.95rem;
+            border-bottom: 1px solid #1f2937;
+            transition: all 0.2s ease;
+        }
+        .dropdown-menu li:last-child a { border-bottom: none; }
+        .dropdown-menu li a:hover {
+            background-color: #1f2937;
+            color: #00ffcc;
+            padding-left: 25px;
+        }
+        .nav-item:hover .dropdown-menu {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Home Page Image Slider --- */
+        .slider-wrapper {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            overflow: hidden;
+            border-radius: 8px;
+            border: 1px solid #00ffcc;
+            box-shadow: 0 0 15px rgba(0, 255, 204, 0.1);
+            margin-bottom: 40px;
+        }
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.8s ease-in-out;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-size: cover;
+            background-position: center;
+        }
+        .slide.active {
+            opacity: 1;
+            z-index: 1;
+        }
+        .slide-overlay {
+            background: rgba(11, 15, 25, 0.85);
+            padding: 25px 35px;
+            border-radius: 6px;
+            max-width: 600px;
+            text-align: center;
+            border-top: 4px solid #00ffcc;
+            backdrop-filter: blur(6px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        }
+        .slide-overlay h3 {
+            font-size: 1.6rem;
+            margin-bottom: 10px;
+            color: #00ffcc;
+            text-shadow: 0 0 8px rgba(0, 255, 204, 0.2);
+        }
+        .slide-overlay p {
+            color: #cbd5e1;
+            font-size: 1rem;
+        }
+        .slider-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(0, 255, 204, 0.2);
+            color: #ffffff;
+            border: 1px solid rgba(0, 255, 204, 0.5);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+        .slider-arrow:hover { 
+            background-color: rgba(0, 255, 204, 0.8); 
+            color: #0b0f19;
+            box-shadow: 0 0 12px #00ffcc;
+        }
+        .arrow-left { left: 15px; }
+        .arrow-right { right: 15px; }
+
+        /* --- Layout Content Blocks --- */
+        main {
+            flex: 1;
+            padding: 20px 0 40px 0;
+        }
+        section {
+            background-color: #111827;
+            padding: 30px;
+            border-radius: 8px;
+            border: 1px solid #1f2937;
+            margin-bottom: 40px;
+        }
+        h2 {
+            color: #00ffcc;
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #1f2937;
+        }
+
+        /* --- Search Bar Container --- */
+        .search-container {
+            margin-bottom: 20px;
+            display: flex;
+            max-width: 400px;
+        }
+        .search-box {
+            width: 100%;
+            padding: 12px;
+            background-color: #1f2937;
+            border: 1px solid #374151;
+            border-radius: 6px;
+            color: white;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .search-box:focus {
+            border-color: #00ffcc;
+            box-shadow: 0 0 8px rgba(0, 255, 204, 0.2);
+        }
+
+        
+        .ticker-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-bottom: 15px;
+            max-height: 520px;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+        .ticker-grid::-webkit-scrollbar { width: 6px; }
+        .ticker-grid::-webkit-scrollbar-track { background: #111827; }
+        .ticker-grid::-webkit-scrollbar-thumb { background: #1f2937; border-radius: 3px; }
+
+        .ticker-card {
+            background-color: #1f2937;
+            border: 1px solid #374151;
+            border-radius: 6px;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .coin-identity-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .coin-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background-color: #111827;
+        }
+        .coin-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .coin-rank {
+            font-size: 0.75rem;
+            color: #64748b;
+            font-weight: bold;
+        }
+        .coin-identity {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #ffffff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 110px;
+        }
+        .coin-symbol {
+            font-size: 0.8rem;
+            color: #94a3b8;
+            text-transform: uppercase;
+        }
+        .coin-values {
+            text-align: right;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .ticker-price {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #ffffff;
+        }
+        .ticker-change {
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .change-up { color: #10b981; }
+        .change-down { color: #ef4444; }
+
+        
+        .converter-container {
+            max-width: 500px;
+            background-color: #1f2937;
+            border: 1px solid #374151;
+            padding: 25px;
+            border-radius: 6px;
+        }
+        .input-group {
+            margin-bottom: 15px;
+        }
+        .input-group label {
+            display: block;
+            color: #94a3b8;
+            font-size: 0.85rem;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 12px;
+            background-color: #0f172a;
+            border: 1px solid #475569;
+            border-radius: 4px;
+            color: #ffffff;
+            font-size: 1rem;
+            outline: none;
+        }
+        .calculate-btn {
+            width: 100%;
+            background-color: #00ffcc;
+            color: #0b0f19;
+            border: none;
+            padding: 14px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .calculate-btn:hover { 
+            background-color: #33ffdd;
+            box-shadow: 0 0 12px #00ffcc;
+        }
+        .output-box {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #0f172a;
+            border-left: 4px solid #00ffcc;
+            border-radius: 0 4px 4px 0;
+        }
+        .output-box span {
+            display: block;
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+        .output-box strong {
+            font-size: 1.4rem;
+            color: #00ffcc;
+        }
+
+        
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 20px;
+        }
+        .project-card {
+            background-color: #1f2937;
+            border: 1px solid #374151;
+            border-radius: 6px;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .project-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px rgba(0, 255, 204, 0.1);
+            border-color: #00ffcc;
+        }
+        .card-header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 8px;
+        }
+        .project-title {
+            font-size: 1.25rem;
+            color: #ffffff;
+            font-weight: 600;
+        }
+        .git-badge {
+            background-color: #24292e;
+            color: #cbd5e1;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            border: 1px solid #475569;
+        }
+        .project-desc {
+            color: #94a3b8;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+        .action-button {
+            display: inline-block;
+            background-color: #00ffcc;
+            color: #0b0f19;
+            padding: 10px 16px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-align: center;
+            transition: all 0.2s ease;
+        }
+        .action-button:hover { 
+            background-color: #33ffdd;
+            box-shadow: 0 0 10px #00ffcc;
+        }
+
+        
+        footer {
+            background-color: #090d16;
+            border-top: 1px solid #1f2937;
+            padding: 25px 0;
+            text-align: center;
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+   
+    <header>
+        <div class="container nav-container">
+            <a href="#home" class="logo">vincentjoe1629 // Terminal</a>
+            <nav>
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="#home" class="nav-link">Home</a></li>
+                    <li class="nav-item"><a href="#market-tracker" class="nav-link">Top 20 Tracker</a></li>
+                    <li class="nav-item"><a href="#converter-section" class="nav-link">Converter App</a></li>
+                    
+                    <!-- BIS 23 Custom Dropdown Array -->
+                    <li class="nav-item">
+                        <a href="#bis23-projects" class="nav-link">BIS 23 Projects &nbsp;▾</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="https://github.io" target="_blank">Core Curriculum Site</a></li>
+                            <li><a href="https://github.io" target="_blank">Functional JS Calculator</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        
+        <div class="slider-wrapper" id="home">
+            <button class="slider-arrow arrow-left" onclick="changeSlide(-1)">&#10094;</button>
+            
+            
+            <div class="slide active" style="background-image: linear-gradient(rgba(11,15,25,0.6), rgba(11,15,25,0.7)), url('https://unsplash.com');">
+                <div class="slide-overlay">
+                    <h3>Quantitative Market Analysis</h3>
+                    <p>Track advanced asset distribution algorithms, high-frequency transaction networks, and live price action indexing [1, 2].</p>
+                </div>
+            </div>
+            
+            
+            <div class="slide" style="background-image: linear-gradient(rgba(11,15,25,0.6), rgba(11,15,25,0.7)), url('https://unsplash.com');">
+                <div class="slide-overlay">
+                    <h3>Decentralized Ledger Technology</h3>
+                    <p>Explore distributed node scaling models, automated smart contracts, and modern multi-chain liquidity parameters [1, 2].</p>
+                </div>
+            </div>
+            
+            <button class="slider-arrow arrow-right" onclick="changeSlide(1)">&#10095;</button>
+        </div>
+
+       
+        <section id="market-tracker">
+            <h2>Top 20 Global Cryptocurrencies Live Index</h2>
+            
+            <div class="search-container">
+                <input type="text" id="token-search" class="search-box" placeholder="🔍 Filter tokens by name or symbol..." onkeyup="filterCryptoTokens()">
+            </div>
+
+            <div class="ticker-grid" id="ticker-target-grid">
+                <div style="padding:20px; color:#94a3b8; grid-column: 1/-1; text-align:center;">Extracting top assets data index matrices...</div>
+            </div>
+            <div class="refresh-notice">Data streams feed continuously through CoinGecko open API nodes. Updates refresh automatically every 45 seconds.</div>
+        </section>
+
+        
+        <section id="converter-section">
+            <h2>JS Application: Real-Time Value Converter</h2>
+            <p style="color: #94a3b8; margin-bottom: 20px;">Convert standard USD fiat currency quantities directly into live crypto token distribution valuations.</p>
+            <div class="converter-container">
+                <div class="input-group">
+                    <label for="usd-amount">Amount in USD ($):</label>
+                    <input type="number" id="usd-amount" value="100" min="1">
+                </div>
+                <div class="input-group">
+                    <label for="crypto-select">Convert to Target Token:</label>
+                    <select id="crypto-select">
+                        <option value="bitcoin">Bitcoin (BTC)</option>
+                        <option value="ethereum">Ethereum (ETH)</option>
+                        <option value="solana">Solana (SOL)</option>
+                    </select>
+                </div>
+                <button class="calculate-btn" onclick="performCryptoConversion()">Calculate Token Value</button>
+                <div class="output-box">
+                    <span>Calculated Token Output</span>
+                    <strong id="conversion-result">0.00000000 Tokens</strong>
+                </div>
+            </div>
+        </section>
+
+       
+        <section id="bis23-projects">
+            <h2>BIS 23 Projects</h2>
+            <div class="project-grid">
+                
+               
+                <div class="project-card">
+                    <div>
+                        <div class="card-header-flex">
+                            <h3 class="project-title">Edjahton Kelly Portal</h3>
+                            <span class="git-badge">GitHub Pages</span>
+                        </div>
+                        <p class="project-desc">Your core course deployment workspace layout tracking semester documentation parameters and structured curriculum assets [1, 2].</p>
+                    </div>
+                    <a href="https://github.io" class="action-button" target="_blank">Launch Project Website</a>
+                </div>
+
+                <!-- Project Card 2: Interactive JavaScript Calculator App -->
+                <div class="project-card">
+                    <div>
+                        <div class="card-header-flex">
+                            <h3 class="project-title">Functional JS Calculator</h3>
+                            <span class="git-badge">GitHub Pages</span>
+                        </div>
+                        <p class="project-desc">A fully functional client-side calculation application executing complex arithmetic processing algorithms dynamically [1, 2].</p>
+                    </div>
+                    <a href="https://github.io" class="action-button" target="_blank">Launch Calculator App</a>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer Area containing Course Copyright Details -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 vincentjoe1629. Portfolio Dashboard Portal. Engineered for BIS 23 Track Coursework. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Interactive JavaScript Engine -->
+    <script>
+       
+        let slideIndex = 0;
+        const slides = document.querySelectorAll('.slide');
+        
+        function updateSliderView(n) {
+            slides[slideIndex].classList.remove('active');
+            slideIndex = (n + slides.length) % slides.length;
+            slides[slideIndex].classList.add('active');
+        }
+        
+        function changeSlide(step) {
+            updateSliderView(slideIndex + step);
+        }
+
+        setInterval(() => { changeSlide(1); }, 6000);
+
+        
+        let globalCoinCacheData = [];
+
+        
+        async function fetchTop20MarketPrices() {
+            try {
+                const response = await fetch('https://coingecko.com');
+                globalCoinCacheData = await response.json();
+                renderCryptoDashboard(globalCoinCacheData);
+            } catch (error) {
+                console.log("Top 20 dashboard matrix fetch fault:", error);
+                document.getElementById('ticker-target-grid').innerHTML = 
+                    `<div style="padding:20px; color:#ef4444; grid-column:1/-1; text-align:center;">Network connection error. Re-fetching real-time indexes...</div>`;
+            }
+        }
+
+        
+        function renderCryptoDashboard(coinArray) {
+            const targetGrid = document.getElementById('ticker-target-grid');
+            if(!targetGrid) return;
+            
+            targetGrid.innerHTML = "";
+
+            if(coinArray.length === 0) {
+                targetGrid.innerHTML = `<div style="padding:20px; color:#94a3b8; grid-column:1/-1; text-align:center;">No assets found matching filter metrics.</div>`;
+                return;
+            }
+
+            coinArray.forEach((coin, index) => {
+                const card = document.createElement('div');
+                card.className = "ticker-card";
+                
+                const formattedPrice = new Intl.NumberFormat('en-US', {
+                    style: 'currency',
+                    currency: 'USD',
+                    minimumFractionDigits: (coin.current_price < 1) ? 4 : 2
+                }).format(coin.current_price);
+
+                const dayChange = coin.price_change_percentage_24h || 0;
+                const formattedChange = dayChange.toFixed(2) + '%';
+                const changeClass = (dayChange >= 0) ? 'change-up' : 'change-down';
+                const directionalPrefix = (dayChange >= 0) ? '+' : '';
+                
+                const coinIconUrl = coin.image || 'https://coingecko.com';
+
+                card.innerHTML = `
+                    
+                        <img src="${coinIconUrl}" alt="${coin.name} Logo" class="coin-icon" onerror="this.style.display='none'">
+                        <div class="coin-meta">
+                            <span class="coin-rank">#${coin.market_cap_rank || index + 1}</span>
+                            ${coin.name}</span>
+                            <span class="coin-symbol">${coin.symbol}</span>
+                        </div>
+                    </div>
+                    <div class="coin-values">
+                        <span class="ticker-price">${formattedPrice}</span>
+                        <span class="ticker-change ${changeClass}">${directionalPrefix}${formattedChange}</span>
+                    </div>
+                `;
+                targetGrid.appendChild(card);
+            });
+        }
+
+        
+        function filterCryptoTokens() {
+            const query = document.getElementById('token-search').value.toLowerCase().trim();
+            
+            const filteredArray = globalCoinCacheData.filter(coin => {
+                return coin.name.toLowerCase().includes(query) || coin.symbol.toLowerCase().includes(query);
+            });
+            
+            renderCryptoDashboard(filteredArray);
+        }
+
+        
+        function performCryptoConversion() {
+            const usdAmount = parseFloat(document.getElementById('usd-amount').value);
+            const chosenCoinId = document.getElementById('crypto-select').value;
+            const resultDisplay = document.getElementById('conversion-result');
+
+            if(isNaN(usdAmount) || usdAmount <= 0) {
+                resultDisplay.style.color = '#ef4444';
+                resultDisplay.innerText = "Error: Input must be greater than zero.";
+                return;
+            }
+
+            const targetCoinNode = globalCoinCacheData.find(coin => coin.id === chosenCoinId);
+
+            if(!targetCoinNode || !targetCoinNode.current_price) {
+                let placeholderRate = 65000; 
+                if(chosenCoinId === 'ethereum') placeholderRate = 3400;
+                if(chosenCoinId === 'solana') placeholderRate = 140;
+
+                const tokenQuantity = usdAmount / placeholderRate;
+                resultDisplay.style.color = '#eab308'; 
+                resultDisplay.innerText = tokenQuantity.toFixed(6) + " (Cached Estimation)";
+                return;
+            }
+
+            const finalTokenQuantity = usdAmount / targetCoinNode.current_price;
+            
+            resultDisplay.style.color = '#00ffcc';
+            resultDisplay.innerText = finalTokenQuantity.toLocaleString(undefined, {
+                minimumFractionDigits: 4,
+                maximumFractionDigits: 8
+            }) + " " + targetCoinNode.symbol.toUpperCase();
+        }
+
+       
+        fetchTop20MarketPrices();
+        setInterval(fetchTop20MarketPrices, 45000);
+    </script>
+</body>
+</html>
